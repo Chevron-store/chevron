@@ -3,115 +3,179 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Chevron: lifestyle, clothes and footwear. Where your style comes alive." />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="theme.css" />
-    <title>Chevron | Where your style comes alive</title>
+    <meta name="description" content="Maison Chevron: couture, footwear, fragrance and lifestyle. Where your style comes alive." />
+    <meta name="theme-color" content="#33331f" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="assets/css/chevron.css" />
+    <title>Chevron — Maison of Style</title>
   </head>
-
-  <body class="home">
-    <nav class="nav">
-      <div class="container">
-        <h1 class="logo"><a href="index.html">Chevron</a></h1>
-        <ul>
-          <li><a href="LogIn.html">Log In</a></li>
-          <li><a href="signup.html" class="nav-cta">Sign Up</a></li>
-        </ul>
+  <body data-page="home">
+    <!-- Preloader (the original loading counter, refined) -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__top">
+        <span class="eyebrow">Maison Chevron</span>
+        <span class="eyebrow">Collection Automne</span>
       </div>
-    </nav>
-
-    <div class="slider-container">
-      <div class="left-slide">
-        <div style="background-color: #b89a1f">
-          <span class="eyebrow">01 / Lifestyle</span>
-          <h1>Lifestyle</h1>
-          <p>Live in a space suited for you</p>
-          <a class="slide-cta" href="LogIn.html">Explore</a>
-        </div>
-        <div style="background-color: #4b5350">
-          <span class="eyebrow">02 / Clothes</span>
-          <h1>Clothes</h1>
-          <p>Find your right fit</p>
-          <a class="slide-cta" href="LogIn.html">Shop clothes</a>
-        </div>
-        <div style="background-color: #111111">
-          <span class="eyebrow">03 / Footwear</span>
-          <h1>Footwear</h1>
-          <p>Walk with style</p>
-          <a class="slide-cta" href="LogIn.html">Shop footwear</a>
-        </div>
-        <div style="background-color: #0a0a0a">
-          <span class="eyebrow">New season</span>
-          <h1>Chevron</h1>
-          <p>Where your style comes alive</p>
-          <a class="slide-cta" href="signup.html">Join now</a>
-        </div>
-      </div>
-      <div class="right-slide">
-        <div style="background-image: url('https://i.pinimg.com/originals/68/2f/37/682f37d5eb065900cf8fe093c16aad89.jpg')"></div>
-        <div style="background-image: url('https://images.unsplash.com/photo-1588361861040-ac9b1018f6d5?q=80&w=1964&auto=format&fit=crop')"></div>
-        <div style="background-image: url('https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=2070&auto=format&fit=crop')"></div>
-        <div style="background-image: url('https://images.unsplash.com/photo-1464564531096-f0163633a18a?q=80&w=1494&auto=format&fit=crop')"></div>
-      </div>
-      <div class="action-buttons">
-        <button class="down-button" aria-label="Previous slide"><i class="fas fa-arrow-down"></i></button>
-        <button class="up-button" aria-label="Next slide"><i class="fas fa-arrow-up"></i></button>
-      </div>
-      <a class="scroll-hint" href="#sign-up" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+      <div class="loader__count">0</div>
+      <div class="loader__bar"><span></span></div>
     </div>
 
-    <section class="main" id="sign-up">
-      <div class="main__container">
-        <div class="main__content">
-          <h1>Become a member</h1>
-          <h2>Sign up today</h2>
-          <p>See what makes us different with special membership offers.</p>
-          <a class="main__btn" href="signup.html">Sign Up</a>
-        </div>
-        <div class="main__img--container">
-          <img class="main__img--card" alt="Model in Chevron outfit"
-            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1887&auto=format&fit=crop" />
-        </div>
-      </div>
-    </section>
+    <div data-nav></div>
 
-    <footer class="footer__container">
-      <div class="footer__links">
-        <div class="footer__link--wrapper">
-          <div class="footer__link--items">
-            <h2>About Us</h2>
-            <a href="#">How it works</a><a href="#">Testimonials</a>
-            <a href="#">Careers</a><a href="#">Terms of Service</a>
-          </div>
-          <div class="footer__link--items">
-            <h2>Contact Us</h2>
-            <a href="#">Contact</a><a href="#">Support</a><a href="#">Destinations</a>
-          </div>
+    <main>
+      <!-- Hero -->
+      <section class="hero hero--maison">
+        <div class="hero__media">
+          <img data-parallax="0.18" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=2200&q=80" alt="Model in a blush ruffled gown" fetchpriority="high" />
         </div>
-        <div class="footer__link--wrapper">
-          <div class="footer__link--items">
-            <h2>Social Media</h2>
-            <a href="#">Instagram</a><a href="#">Facebook</a>
-            <a href="#">Youtube</a><a href="#">Twitter</a>
-          </div>
+        <div class="hero__center">
+          <span class="eyebrow rule line-mask"><span>Collection Automne</span></span>
+          <h2>
+            <span class="line-mask"><span class="d1">Where your style</span></span>
+            <span class="line-mask"><span class="d2"><em>comes alive</em></span></span>
+          </h2>
+          <a class="btn btn--line magnetic reveal d3" href="clothes.html" style="color: var(--bone)">Discover the collection <span class="arrow">→</span></a>
         </div>
-      </div>
-      <section class="social__media">
-        <div class="social__media--wrap">
-          <div class="footer__logo"><a href="index.html" id="footer__logo">CHEVRON</a></div>
-          <p class="website__rights">© CHEVRON 2026. All rights reserved</p>
-          <div class="social__icons">
-            <a href="#" class="social__icon--link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-            <a href="#" class="social__icon--link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social__icon--link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social__icon--link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="#" class="social__icon--link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <div>
+          <div class="hero__title display" data-split>Chevron</div>
+          <div class="hero__foot">
+            <span class="eyebrow">Couture · Footwear · Parfum · Maison</span>
+            <span class="scroll-cue eyebrow">Scroll <i></i></span>
           </div>
         </div>
       </section>
-    </footer>
 
-    <script src="script.js"></script>
+      <!-- Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__item">Lifestyle <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Clothes</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> Footwear <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Parfum</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg></div>
+          <div class="marquee__item">Lifestyle <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Clothes</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> Footwear <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Parfum</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Statement -->
+      <section class="section">
+        <span class="eyebrow reveal">( The Maison )</span>
+        <p class="statement" data-words style="margin-top: 36px">
+          Chevron is a house of considered things — garments, shoes and scents made to be lived in, not just looked at. We design for the quiet confidence of people who already know who they are.
+        </p>
+        <div class="statement-meta">
+          <div class="reveal"><div class="stat__num" data-count="24">0</div><p class="stat__label">Ateliers across three continents</p></div>
+          <div class="reveal d1"><div class="stat__num" data-count="180" data-suffix="+">0</div><p class="stat__label">Pieces in the Automne collection</p></div>
+          <div class="reveal d2"><div class="stat__num" data-count="100" data-suffix="%">0</div><p class="stat__label">Traceable natural materials</p></div>
+        </div>
+      </section>
+
+      <!-- Collections: the original split slider, re-imagined -->
+      <section class="collections on-dark" data-collections>
+        <div class="collections__panel">
+          <div>
+            <span class="eyebrow">( Collections )</span>
+            <ul class="collections__list">
+              <li class="active" data-color="#45452a" data-href="lifestyle.html"><button><span class="num">01</span><span class="name">Lifestyle</span><span class="go">→</span></button></li>
+              <li data-color="#6e5452" data-href="clothes.html"><button><span class="num">02</span><span class="name">Clothes</span><span class="go">→</span></button></li>
+              <li data-color="#33331f" data-href="footwear.html"><button><span class="num">03</span><span class="name">Footwear</span><span class="go">→</span></button></li>
+              <li data-color="#5a4a3e" data-href="lifestyle.html"><button><span class="num">04</span><span class="name">Parfum</span><span class="go">→</span></button></li>
+            </ul>
+          </div>
+          <div>
+            <div class="collections__copy">
+              <p class="active">Live in a space suited for you — sculpted forms, velvet, and light that lingers.</p>
+              <p>Find your right fit — tailoring cut close, silk that moves, knits made to keep.</p>
+              <p>Walk with style — hand-lasted leather, from stiletto to field boot.</p>
+              <p>Leave a trace — amber, rose and warm woods, bottled in our Paris atelier.</p>
+            </div>
+            <div class="collections__progress"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+          </div>
+        </div>
+        <div class="collections__stage" data-cursor="Explore">
+          <div class="collections__slide active"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1800&q=80" alt="Sunlit living room with sculptural chairs" /></div>
+          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1800&q=80" alt="Model in an off-shoulder plum gown" loading="lazy" /></div>
+          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=1800&q=80" alt="Ivory pointed pumps" loading="lazy" /></div>
+          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=1800&q=80" alt="Amber fragrance bottle on linen" loading="lazy" /></div>
+          <a class="collections__cta btn btn--bone" href="lifestyle.html">Enter <span class="arrow">→</span></a>
+        </div>
+      </section>
+
+      <!-- New arrivals rail -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <span class="index-num reveal">— Nouveautés</span>
+            <h2 class="display"><span class="line-mask"><span>New</span></span><span class="line-mask"><span class="d1"><em class="italic">arrivals</em></span></span></h2>
+          </div>
+          <div style="justify-self: end; display: grid; gap: 28px; justify-items: end;">
+            <p class="reveal">Pieces from the Automne season, released in small runs. Once they're gone, they're gone.</p>
+            <div class="rail-controls reveal d1">
+              <button class="round-btn" data-rail-dir="-1" aria-label="Previous">←</button>
+              <button class="round-btn" data-rail-dir="1" aria-label="Next">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" data-rail></div>
+      </section>
+
+      <!-- Les Parfums -->
+      <section class="parfum">
+        <div class="parfum__bg-word" aria-hidden="true">Or Liquide</div>
+        <div class="parfum__intro">
+          <span class="eyebrow reveal">( Les Parfums )</span>
+          <h2><span class="line-mask"><span>Or</span></span><span class="line-mask"><span class="d1"><em>Liquide</em></span></span></h2>
+          <p class="reveal d2">Our signature eau de parfum. A warm veil of saffron and Bulgarian rose, settling into amber and cashmere woods.</p>
+          <button class="btn btn--ink magnetic reveal d3" data-add="l1">Add to bag — $320 <span class="arrow">→</span></button>
+        </div>
+        <div class="parfum__media img-reveal" data-cursor="Or Liquide">
+          <img data-parallax="0.08" src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=1200&q=80" alt="Golden fragrance bottles caught in light" loading="lazy" />
+        </div>
+        <ul class="parfum__notes">
+          <li class="reveal"><span class="eyebrow">Top</span><strong>Saffron, Bergamot</strong></li>
+          <li class="reveal d1"><span class="eyebrow">Heart</span><strong>Bulgarian Rose</strong></li>
+          <li class="reveal d2"><span class="eyebrow">Base</span><strong>Amber, Cashmere Wood</strong></li>
+          <li class="reveal d3"><span class="eyebrow">Format</span><strong>Eau de Parfum, 100 ml</strong></li>
+        </ul>
+      </section>
+
+      <!-- Editorial -->
+      <section class="section">
+        <div class="editorial">
+          <div class="editorial__a">
+            <div class="media img-reveal"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=80" alt="Man in a tailored navy suit" loading="lazy" /></div>
+          </div>
+          <div class="editorial__b">
+            <div class="media img-reveal"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=1600&q=80" alt="Man in a black leather jacket on a brick ledge" loading="lazy" /></div>
+            <span class="index-num reveal">— The Journal, No. 07</span>
+            <h3><span class="line-mask"><span>Tailoring,</span></span><span class="line-mask"><span class="d1"><em class="italic">undone.</em></span></span></h3>
+            <p class="reveal d2">Sharp shoulders, soft attitude. This season we loosened the rules of the suit and paired it with leather worn in all the right places.</p>
+            <a class="btn btn--line reveal d3" href="clothes.html">Shop the edit <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership (kept from the original site) -->
+      <section class="member on-dark" id="sign-up">
+        <div class="member__media img-reveal">
+          <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1600&q=80" alt="Man in a tan leather jacket against a blush wall" loading="lazy" />
+        </div>
+        <div class="member__body">
+          <div>
+            <span class="eyebrow reveal">( Become a member )</span>
+            <h2 class="display" style="margin-top: 24px"><span class="line-mask"><span>Le</span></span><span class="line-mask"><span class="d1"><em class="italic">Cercle</em></span></span></h2>
+          </div>
+          <div>
+            <ul class="member__perks">
+              <li class="reveal"><span>Private previews of every collection</span><span>I</span></li>
+              <li class="reveal d1"><span>Complimentary alterations &amp; gift wrapping</span><span>II</span></li>
+              <li class="reveal d2"><span>Fragrance samples with every order</span><span>III</span></li>
+            </ul>
+            <a class="btn btn--rose magnetic reveal d3" href="signup.html" style="margin-top: 40px">Join Le Cercle <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/chevron.js"></script>
   </body>
 </html>

@@ -96,8 +96,8 @@ window.onload = function () {
     var expirationdate_mask = new IMask(expirationdate, {
         mask: 'MM{/}YY',
         groups: {
-            YY: new IMask.MaskedPattern.Group.Range([0, 99]),
-            MM: new IMask.MaskedPattern.Group.Range([1, 12]),
+            YY: { mask: IMask.MaskedRange, from: 0, to: 99, maxLength: 2 },
+            MM: { mask: IMask.MaskedRange, from: 1, to: 12, maxLength: 2 },
         }
     });
     
