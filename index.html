@@ -3,174 +3,208 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Maison Chevron: couture, footwear, fragrance and lifestyle. Where your style comes alive." />
-    <meta name="theme-color" content="#33331f" />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="stylesheet" href="assets/css/chevron.css?v=20261203c" />
-    <title>Chevron — Maison of Style</title>
+    <title>Chevron — From first light to lamplight</title>
+    <meta name="description" content="Chevron: one day, lived in. Fragrance at dawn, tailoring by day, evening at dusk and the home at night." />
+    <meta name="theme-color" content="#2b2b1c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chevron — From first light to lamplight" />
+    <meta property="og:description" content="One day in the house of Chevron, told in four lights." />
+    <meta property="og:image" content="https://chevron-store.github.io/chevron/assets/img/shoot/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="assets/img/shoot/dawn.jpg" media="(min-width: 801px)" />
+    <link rel="preload" as="image" href="assets/img/shoot/dawn-m.jpg" media="(max-width: 800px)" />
+    <link rel="stylesheet" href="assets/css/chevron.css?v=20261203d" />
+    <link rel="stylesheet" href="assets/css/day.css?v=20261203d" />
   </head>
-  <body data-page="home">
-    <!-- Preloader (the original loading counter, refined) -->
-    <div class="loader" aria-hidden="true">
-      <div class="loader__top">
-        <span class="eyebrow">Maison Chevron</span>
-        <span class="eyebrow">Collection Automne</span>
-      </div>
-      <div class="loader__count">0</div>
-      <div class="loader__bar"><span></span></div>
-    </div>
-
+  <body data-page="home" class="day-page">
     <div data-nav></div>
 
+    <!-- The day clock: which hour of the day you are in -->
+    <nav class="clock" aria-label="The four hours">
+      <a href="#dawn" data-ch="dawn"><span>6:40</span><i></i><b>Dawn</b></a>
+      <a href="#day" data-ch="day"><span>11:00</span><i></i><b>Day</b></a>
+      <a href="#dusk" data-ch="dusk"><span>19:30</span><i></i><b>Dusk</b></a>
+      <a href="#night" data-ch="night"><span>23:00</span><i></i><b>Night</b></a>
+    </nav>
+
     <main>
-      <!-- Hero: quiet, full-bleed, editorial -->
-      <section class="hero hero--quiet" data-dark>
-        <div class="hero__media">
-          <img data-parallax="0.12" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=2200&q=80" alt="Model in a blush ruffled gown" fetchpriority="high" />
-        </div>
-        <div class="hero__copy">
-          <span class="eyebrow line-mask"><span>Collection Automne</span></span>
-          <h1 class="hero__headline">
-            <span class="line-mask"><span class="d1">Where your style</span></span>
-            <span class="line-mask"><span class="d2"><em>comes alive</em></span></span>
-          </h1>
-          <a class="link-u hero__link reveal d3" href="clothes.html">Discover the collection</a>
-        </div>
-        <span class="hero__scroll eyebrow"><i></i>Scroll</span>
-      </section>
-
-      <!-- Ticker -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
-          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
-          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
-          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
-        </div>
-      </div>
-
-      <!-- Statement -->
-      <section class="section">
-        <span class="eyebrow reveal">( The Maison )</span>
-        <p class="statement" data-words style="margin-top: 36px">
-          Chevron is a house of considered things — garments, shoes and scents made to be lived in, not just looked at. We design for the quiet confidence of people who already know who they are.
-        </p>
-        <div class="statement-meta">
-          <div class="reveal"><div class="stat__num" data-count="24">0</div><p class="stat__label">Ateliers across three continents</p></div>
-          <div class="reveal d1"><div class="stat__num" data-count="180" data-suffix="+">0</div><p class="stat__label">Pieces in the Automne collection</p></div>
-          <div class="reveal d2"><div class="stat__num" data-count="100" data-suffix="%">0</div><p class="stat__label">Traceable natural materials</p></div>
-        </div>
-      </section>
-
-      <!-- Collections: the original split slider, re-imagined -->
-      <section class="collections on-dark" data-collections>
-        <div class="collections__panel">
-          <div>
-            <span class="eyebrow">( Collections )</span>
-            <ul class="collections__list">
-              <li class="active" data-color="#45452a" data-href="lifestyle.html"><button><span class="num">01</span><span class="name">Lifestyle</span><span class="go">→</span></button></li>
-              <li data-color="#6e5452" data-href="clothes.html"><button><span class="num">02</span><span class="name">Clothes</span><span class="go">→</span></button></li>
-              <li data-color="#33331f" data-href="footwear.html"><button><span class="num">03</span><span class="name">Footwear</span><span class="go">→</span></button></li>
-              <li data-color="#5a4a3e" data-href="lifestyle.html"><button><span class="num">04</span><span class="name">Parfum</span><span class="go">→</span></button></li>
-            </ul>
-          </div>
-          <div>
-            <div class="collections__copy">
-              <p class="active">Live in a space suited for you — sculpted forms, velvet, and light that lingers.</p>
-              <p>Find your right fit — tailoring cut close, silk that moves, knits made to keep.</p>
-              <p>Walk with style — hand-lasted leather, from stiletto to field boot.</p>
-              <p>Leave a trace — amber, rose and warm woods, bottled in our Paris atelier.</p>
-            </div>
-            <div class="collections__progress"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
-          </div>
-        </div>
-        <div class="collections__stage" data-cursor="Explore">
-          <div class="collections__slide active"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1800&q=80" alt="Sunlit living room with sculptural chairs" /></div>
-          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1800&q=80" alt="Model in an off-shoulder plum gown" loading="lazy" /></div>
-          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=1800&q=80" alt="Ivory pointed pumps" loading="lazy" /></div>
-          <div class="collections__slide"><img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=1800&q=80" alt="Amber fragrance bottle on linen" loading="lazy" /></div>
-          <a class="collections__cta btn btn--bone" href="lifestyle.html">Enter <span class="arrow">→</span></a>
-        </div>
-      </section>
-
-      <!-- New arrivals rail -->
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <span class="index-num reveal">— Nouveautés</span>
-            <h2 class="display"><span class="line-mask"><span>New</span></span><span class="line-mask"><span class="d1"><em class="italic">arrivals</em></span></span></h2>
-          </div>
-          <div style="justify-self: end; display: grid; gap: 28px; justify-items: end;">
-            <p class="reveal">Pieces from the Automne season, released in small runs. Once they're gone, they're gone.</p>
-            <div class="rail-controls reveal d1">
-              <button class="round-btn" data-rail-dir="-1" aria-label="Previous">←</button>
-              <button class="round-btn" data-rail-dir="1" aria-label="Next">→</button>
+      <!-- Chapter one: Dawn -->
+      <section class="scene scene--hero" id="dawn" data-ch="dawn">
+        <div class="scene__pin">
+          <div class="scene__fix">
+            <picture class="scene__media">
+              <source media="(max-width: 800px)" srcset="assets/img/shoot/dawn-m.jpg" />
+              <img src="assets/img/shoot/dawn.jpg" alt="A woman in an ivory silk slip stands at a bedroom window at first light, a bottle of Or Liquide on the sill" fetchpriority="high" />
+            </picture>
+            <div class="scene__copy scene__copy--hero">
+              <p class="scene__time"><span>6:40</span> Dawn</p>
+              <h1 class="scene__title">From first light <em>to lamplight.</em></h1>
+              <p class="scene__lede">One day in the house of Chevron, told in four lights.</p>
+              <a class="scene__cta" href="#parfum"><span>Begin the day</span><i aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
-        <div class="rail" data-rail></div>
       </section>
 
-      <!-- Les Parfums -->
-      <section class="parfum">
-        <div class="parfum__intro">
-          <span class="eyebrow reveal">( Les Parfums )</span>
-          <h2><span class="line-mask"><span>Or</span></span><span class="line-mask"><span class="d1"><em>Liquide</em></span></span></h2>
-          <p class="reveal d2">Our signature eau de parfum. A warm veil of saffron and Bulgarian rose, settling into amber and cashmere woods.</p>
-          <button class="btn btn--ink magnetic reveal d3" data-add="l1">Add to bag — $320 <span class="arrow">→</span></button>
-        </div>
-        <div class="parfum__media img-reveal" data-cursor="Or Liquide">
-          <img data-parallax="0.08" src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=1200&q=80" alt="Golden fragrance bottles caught in light" loading="lazy" />
-        </div>
-        <ul class="parfum__notes">
-          <li class="reveal"><span class="eyebrow">Top</span><strong>Saffron, Bergamot</strong></li>
-          <li class="reveal d1"><span class="eyebrow">Heart</span><strong>Bulgarian Rose</strong></li>
-          <li class="reveal d2"><span class="eyebrow">Base</span><strong>Amber, Cashmere Wood</strong></li>
-          <li class="reveal d3"><span class="eyebrow">Format</span><strong>Eau de Parfum, 100 ml</strong></li>
-        </ul>
-      </section>
-
-      <!-- Editorial -->
-      <section class="section">
-        <div class="editorial">
-          <div class="editorial__a">
-            <div class="media img-reveal"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=80" alt="Man in a tailored navy suit" loading="lazy" /></div>
-          </div>
-          <div class="editorial__b">
-            <div class="media img-reveal"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=1600&q=80" alt="Man in a black leather jacket on a brick ledge" loading="lazy" /></div>
-            <span class="index-num reveal">— The Journal, No. 07</span>
-            <h3><span class="line-mask"><span>Tailoring,</span></span><span class="line-mask"><span class="d1"><em class="italic">undone.</em></span></span></h3>
-            <p class="reveal d2">Sharp shoulders, soft attitude. This season we loosened the rules of the suit and paired it with leather worn in all the right places.</p>
-            <a class="btn btn--line reveal d3" href="clothes.html">Shop the edit <span class="arrow">→</span></a>
+      <!-- Or Liquide: the bottle pins while the notes change the light -->
+      <section class="parfum-pin ch-dawn" id="parfum" data-ch="dawn">
+        <div class="pp__stick">
+          <figure class="pp__media">
+            <img src="assets/img/shoot/dawn-bottle.jpg" alt="The Or Liquide bottle on a limestone windowsill at dawn" loading="lazy" />
+            <span class="pp__light pp__light--0"></span>
+            <span class="pp__light pp__light--1"></span>
+            <span class="pp__light pp__light--2"></span>
+          </figure>
+          <div class="pp__copy">
+            <p class="kicker">Or Liquide, eau de parfum</p>
+            <h2 class="pp__title">Before anyone sees you, the day already smells of you.</h2>
+            <ol class="pp__notes">
+              <li><span class="pp__when">First light</span><span class="pp__note">Top</span><strong>Saffron, bergamot</strong></li>
+              <li><span class="pp__when">Mid-morning</span><span class="pp__note">Heart</span><strong>Bulgarian rose</strong></li>
+              <li><span class="pp__when">Until night</span><span class="pp__note">Base</span><strong>Amber, cashmere wood</strong></li>
+            </ol>
+            <div class="pp__buy">
+              <button class="btn btn--ink" data-add="l1">Add to bag, $320</button>
+              <a class="link-u" href="product.html?id=l1">The full story</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Membership (kept from the original site) -->
-      <section class="member on-dark" id="sign-up">
-        <div class="member__media img-reveal">
-          <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1600&q=80" alt="Man in a tan leather jacket against a blush wall" loading="lazy" />
+      <!-- Chapter two: Day -->
+      <section class="scene" id="day" data-ch="day">
+        <div class="scene__pin">
+          <div class="scene__fix">
+            <picture class="scene__media">
+              <source media="(max-width: 800px)" srcset="assets/img/shoot/day-m.jpg" />
+              <img src="assets/img/shoot/day.jpg" alt="She walks across a limestone courtyard in an olive blazer and black pleated trousers" loading="lazy" />
+            </picture>
+            <div class="scene__copy">
+              <p class="scene__time"><span>11:00</span> Day</p>
+              <h2 class="scene__title">Full light</h2>
+              <p class="scene__lede">Cut close enough to move in. Soft enough to forget.</p>
+              <a class="scene__cta" href="clothes.html"><span>Shop clothes</span><i aria-hidden="true"></i></a>
+            </div>
+          </div>
         </div>
-        <div class="member__body">
-          <div>
-            <span class="eyebrow reveal">( Become a member )</span>
-            <h2 class="display" style="margin-top: 24px"><span class="line-mask"><span>Le</span></span><span class="line-mask"><span class="d1"><em class="italic">Cercle</em></span></span></h2>
+      </section>
+
+      <section class="ch-day band making" id="making" data-ch="day">
+        <div class="wrap">
+          <header class="chapter-head">
+            <p class="kicker reveal">How we make</p>
+            <h2 class="reveal d1">One jacket, from fibre to finish</h2>
+            <p class="reveal d2">Instead of telling you how carefully we work, here is one piece followed all the way through.</p>
+          </header>
+          <div class="trail">
+            <figure class="trail__step reveal">
+              <div class="trail__img img-reveal"><img src="assets/img/shoot/proof-fibre.jpg" alt="Hands holding raw undyed wool" loading="lazy" /></div>
+              <figcaption><span>Fibre</span>Undyed wool from one family farm, combed by hand before it is spun.</figcaption>
+            </figure>
+            <figure class="trail__step reveal d1">
+              <div class="trail__img img-reveal"><img src="assets/img/shoot/proof-atelier.jpg" alt="A tailor hand-stitching the lapel of an olive blazer" loading="lazy" /></div>
+              <figcaption><span>Atelier</span>Every lapel is stitched by hand. This one took two hours.</figcaption>
+            </figure>
+            <figure class="trail__step reveal d2">
+              <div class="trail__img img-reveal"><img src="assets/img/shoot/proof-finished.jpg" alt="The finished olive blazer on a dress form" loading="lazy" /></div>
+              <figcaption><span>Finished</span><a class="link-u" href="product.html?id=c1">The Soft Blazer, Olive. $980</a></figcaption>
+            </figure>
           </div>
-          <div>
-            <ul class="member__perks">
-              <li class="reveal"><span>Private previews of every collection</span><span>I</span></li>
-              <li class="reveal d1"><span>Complimentary alterations &amp; gift wrapping</span><span>II</span></li>
-              <li class="reveal d2"><span>Fragrance samples with every order</span><span>III</span></li>
-            </ul>
-            <a class="btn btn--rose magnetic reveal d3" href="signup.html" style="margin-top: 40px">Join Le Cercle <span class="arrow">→</span></a>
+          <div class="rail-head">
+            <h3>Worn by day</h3>
+            <div class="rail-controls">
+              <button class="round-btn" data-rail-dir="-1" data-target="#rail-day" aria-label="Previous pieces">←</button>
+              <button class="round-btn" data-rail-dir="1" data-target="#rail-day" aria-label="Next pieces">→</button>
+            </div>
           </div>
+          <div class="rail" id="rail-day" data-rail="c1,c2,c5,c8,f4,f5,f7,l7"></div>
+        </div>
+      </section>
+
+      <!-- Chapter three: Dusk -->
+      <section class="scene" id="dusk" data-ch="dusk">
+        <div class="scene__pin">
+          <div class="scene__fix">
+            <picture class="scene__media">
+              <source media="(max-width: 800px)" srcset="assets/img/shoot/dusk-m.jpg" />
+              <img src="assets/img/shoot/dusk.jpg" alt="At golden hour she stands on a terrace above the sea in a bordeaux satin slip dress" loading="lazy" />
+            </picture>
+            <div class="scene__copy">
+              <p class="scene__time"><span>19:30</span> Dusk</p>
+              <h2 class="scene__title">Last light</h2>
+              <p class="scene__lede">The hour the day changes its mind about you.</p>
+              <a class="scene__cta" href="footwear.html"><span>Shop footwear</span><i aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch-dusk band evening" data-ch="dusk">
+        <div class="wrap evening__grid">
+          <figure class="evening__img img-reveal"><img src="assets/img/shoot/dusk-heel.jpg" alt="A black stiletto on warm limestone at golden hour, its shadow stretching long" loading="lazy" /></figure>
+          <div class="evening__copy">
+            <p class="kicker reveal">For the evening</p>
+            <h2 class="reveal d1">Satin that pours, a heel that throws a long shadow</h2>
+            <p class="reveal d2">The bias slip in bordeaux, the 105 stiletto, and a camel coat long enough to cover both on the walk home.</p>
+            <div class="rail rail--tight" id="rail-dusk" data-rail="c3,f1,c7,f3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter four: Night, the quiet pause -->
+      <section class="scene scene--night" id="night" data-ch="night">
+        <div class="scene__pin">
+          <div class="scene__fix">
+            <picture class="scene__media">
+              <source media="(max-width: 800px)" srcset="assets/img/shoot/night-m.jpg" />
+              <img src="assets/img/shoot/night.jpg" alt="By lamplight she reads, curled on an olive velvet sofa in a rose cashmere knit" loading="lazy" />
+            </picture>
+            <div class="scene__copy scene__copy--quiet">
+              <p class="scene__time"><span>23:00</span> Night</p>
+              <p class="scene__whisper">Come home to something made as carefully as what you wore.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch-night band maison" data-ch="night">
+        <div class="wrap">
+          <div class="rail-head">
+            <h3>By lamplight</h3>
+            <a class="link-u" href="lifestyle.html">Shop the home</a>
+          </div>
+          <div class="rail" id="rail-night" data-rail="c6,l4,l5,l6,l8,l2,f6"></div>
+        </div>
+      </section>
+
+      <!-- Close: shop the day -->
+      <section class="band shopday" id="shop">
+        <div class="wrap">
+          <h2 class="shopday__title reveal">Shop the day</h2>
+          <div class="hours">
+            <a class="hour hour--dawn reveal" href="lifestyle.html"><img src="assets/img/shoot/dawn-bottle.jpg" alt="" loading="lazy" /><span class="hour__t">6:40</span><span class="hour__l">Dawn<small>Fragrance</small></span></a>
+            <a class="hour hour--day reveal d1" href="clothes.html"><img src="assets/img/shoot/day-detail.jpg" alt="" loading="lazy" /><span class="hour__t">11:00</span><span class="hour__l">Day<small>Clothes</small></span></a>
+            <a class="hour hour--dusk reveal d2" href="footwear.html"><img src="assets/img/shoot/dusk-heel.jpg" alt="" loading="lazy" /><span class="hour__t">19:30</span><span class="hour__l">Dusk<small>Footwear</small></span></a>
+            <a class="hour hour--night reveal d3" href="lifestyle.html"><img src="assets/img/shoot/night-detail.jpg" alt="" loading="lazy" /><span class="hour__t">23:00</span><span class="hour__l">Night<small>The home</small></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="circle" id="circle">
+        <figure class="circle__img img-reveal"><img src="assets/img/shoot/circle.jpg" alt="She leans in a limestone doorway in a long camel coat" loading="lazy" /></figure>
+        <div class="circle__copy">
+          <p class="kicker reveal">The Circle</p>
+          <h2 class="reveal d1">Membership, without the noise</h2>
+          <p class="reveal d2">Private previews of each season, alterations on us, and a sample of Or Liquide with every order.</p>
+          <a class="btn btn--rose reveal d3" href="signup.html">Join The Circle <span class="arrow">→</span></a>
         </div>
       </section>
     </main>
 
     <div data-footer></div>
 
-    <script src="assets/js/products.js?v=20261203c"></script>
-    <script src="assets/js/chevron.js?v=20261203c"></script>
+    <script src="assets/js/products.js?v=20261203d"></script>
+    <script src="assets/js/chevron.js?v=20261203d"></script>
+    <script src="assets/js/day.js?v=20261203d"></script>
   </body>
 </html>

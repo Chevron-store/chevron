@@ -26,7 +26,7 @@
         <a class="nav__logo" href="index.html" aria-label="Chevron home">${CHEV}Chevron</a>
         <nav class="nav__links">${navLinks.map(([h, l, k]) => `<a class="link-u ${page === k ? 'is-current' : ''}" href="${h}">${l}</a>`).join('')}</nav>
         <div class="nav__right">
-          <a class="link-u hide-sm" href="signup.html">Le Cercle</a>
+          <a class="link-u hide-sm" href="signup.html">The Circle</a>
           <a class="nav__bag" href="cart.html">Bag <span class="count" data-bag-count>0</span></a>
           <button class="nav__burger" aria-label="Menu"><span></span><span></span></button>
         </div>
@@ -34,8 +34,8 @@
       <div class="menu" aria-hidden="true">
         <a href="index.html">Home</a>
         ${navLinks.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}
-        <a href="signup.html">Le Cercle</a>
-        <p class="eyebrow">Maison Chevron — Where your style comes alive</p>
+        <a href="signup.html">The Circle</a>
+        <p class="eyebrow">Chevron. From first light to lamplight.</p>
       </div>`;
     $('.nav__burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
   }
@@ -46,15 +46,15 @@
       <footer class="footer on-dark">
         <div class="footer__top">
           <div class="footer__news">
-            <p>Letters from the studio — <em>new drops, first.</em></p>
+            <p>Letters from the house, <em>at first light.</em></p>
             <form class="footer__form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Subscribed ✓';">
               <input type="email" placeholder="Your email address" required aria-label="Email" />
               <button type="submit">Subscribe →</button>
             </form>
           </div>
           <div><h4>Shop</h4><ul>${navLinks.map(([h, l]) => `<li><a class="link-u" href="${h}">${l}</a></li>`).join('')}<li><a class="link-u" href="cart.html">Bag</a></li></ul></div>
-          <div><h4>House</h4><ul><li><a class="link-u" href="#">How it works</a></li><li><a class="link-u" href="#">Testimonials</a></li><li><a class="link-u" href="#">Careers</a></li><li><a class="link-u" href="#">Terms of Service</a></li></ul></div>
-          <div><h4>Contact</h4><ul><li><a class="link-u" href="#">Contact</a></li><li><a class="link-u" href="#">Support</a></li><li><a class="link-u" href="#">Destinations</a></li></ul></div>
+          <div><h4>The house</h4><ul><li><a class="link-u" href="index.html#dawn">The day</a></li><li><a class="link-u" href="index.html#making">How we make</a></li><li><a class="link-u" href="signup.html">The Circle</a></li></ul></div>
+          <div><h4>Client care</h4><ul><li><a class="link-u" href="#care">Delivery and returns</a></li><li><a class="link-u" href="#care">Garment care</a></li><li><a class="link-u" href="#care">Contact us</a></li></ul></div>
         </div>
         <div class="footer__mark" aria-hidden="true">${'Chevron'.split('').map((c) => `<span>${c}</span>`).join('')}</div>
         <div class="footer__bottom">
@@ -62,7 +62,7 @@
           <div class="footer__social">
             <a class="link-u" href="#">Instagram</a><a class="link-u" href="#">Facebook</a><a class="link-u" href="#">YouTube</a><a class="link-u" href="#">Twitter</a>
           </div>
-          <span>Where your style comes alive</span>
+          <span>From first light to lamplight</span>
         </div>
       </footer>`;
   }
@@ -104,11 +104,11 @@
     <article class="card" style="animation-delay:${(i % 8) * 70}ms" data-cursor="View">
       <div class="card__media">
         ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ''}
-        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <a class="card__link" href="product.html?id=${p.id}" aria-label="${p.name}"><img src="${p.img}" alt="${p.name}" loading="lazy" /></a>
         <button class="card__add" data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to bag <span>+</span></button>
       </div>
       <div class="card__info">
-        <div><h3 class="card__name">${p.name}</h3><p class="card__sub">${p.sub}</p></div>
+        <div><h3 class="card__name"><a href="product.html?id=${p.id}">${p.name}</a></h3><p class="card__sub">${(window.CHEVRON_HOURS || {})[p.hour] ? window.CHEVRON_HOURS[p.hour].label + ' · ' : ''}${p.sub}</p></div>
         <span class="card__price">${money(p.price)}</span>
       </div>
     </article>`;
@@ -124,13 +124,57 @@
   });
 
   /* ---------- Home: featured rail ---------- */
-  const rail = $('[data-rail]');
-  if (rail) {
-    const picks = ['f1', 'c4', 'l1', 'c1', 'f3', 'l2', 'c8', 'f2', 'l6'].map(byId);
+  $$('[data-rail]').forEach((rail) => {
+    const ids = (rail.dataset.rail || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const picks = (ids.length ? ids.map(byId) : PRODUCTS.slice(0, 8)).filter(Boolean);
     rail.innerHTML = picks.map(card).join('');
-    $$('[data-rail-dir]').forEach((b) => b.addEventListener('click', () => {
-      rail.scrollBy({ left: rail.clientWidth * 0.7 * Number(b.dataset.railDir), behavior: 'smooth' });
-    }));
+  });
+  $$('[data-rail-dir]').forEach((b) => b.addEventListener('click', () => {
+    const rail = $(b.dataset.target || '[data-rail]');
+    rail.scrollBy({ left: rail.clientWidth * 0.7 * Number(b.dataset.railDir), behavior: 'smooth' });
+  }));
+
+  /* ---------- Product page ---------- */
+  const pdp = $('[data-product]');
+  if (pdp) {
+    const id = new URLSearchParams(location.search).get('id');
+    const p = byId(id) || PRODUCTS[0];
+    const H = (window.CHEVRON_HOURS || {})[p.hour] || { label: '', time: '', line: '', img: '' };
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sizes = p.cat === 'clothes' ? ['XS', 'S', 'M', 'L', 'XL'] : p.cat === 'footwear' ? ['36', '37', '38', '39', '40', '41', '42'] : [];
+    const catLabel = p.cat[0].toUpperCase() + p.cat.slice(1);
+    document.title = `${p.name} — Chevron`;
+    pdp.innerHTML = `
+      <div class="pdp__media"><img src="${p.img}" alt="${esc(p.name)}" /></div>
+      <div class="pdp__info">
+        <nav class="crumbs eyebrow" aria-label="Breadcrumb"><a class="link-u" href="index.html">Chevron</a><span>/</span><a class="link-u" href="${p.cat}.html">${catLabel}</a></nav>
+        <h1 class="pdp__name">${esc(p.name)}</h1>
+        <p class="pdp__price">${money(p.price)}</p>
+        <p class="pdp__story">${esc(p.story)}</p>
+        ${sizes.length ? `<div class="pdp__sizes" role="radiogroup" aria-label="Size">${sizes.map((s, i) => `<button class="size ${i === 2 ? 'active' : ''}" role="radio" aria-checked="${i === 2}">${s}</button>`).join('')}</div>` : ''}
+        <button class="btn btn--ink pdp__add" data-add="${p.id}">Add to bag <span>+</span></button>
+        <a class="pdp__hour" href="index.html#${H.anchor || 'dawn'}">
+          <img src="${H.img}" alt="" />
+          <span><small>Worn at ${H.label.toLowerCase()}, ${H.time}</small>${H.line}. See it in the day</span>
+        </a>
+        <dl class="pdp__facts">
+          <div><dt>Material</dt><dd>${esc(p.material)}</dd></div>
+          <div><dt>How it is made</dt><dd>${esc(p.made)}</dd></div>
+          <div><dt>Care</dt><dd>${esc(p.care)}</dd></div>
+        </dl>
+      </div>`;
+    pdp.addEventListener('click', (e) => {
+      const b = e.target.closest('.size');
+      if (!b) return;
+      $$('.size', pdp).forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
+    });
+    const more = $('[data-more]');
+    if (more) {
+      const same = PRODUCTS.filter((x) => x.hour === p.hour && x.id !== p.id).slice(0, 4);
+      more.innerHTML = same.map(card).join('');
+      const t = $('[data-more-title]');
+      if (t) t.textContent = `Also worn at ${H.label.toLowerCase()}`;
+    }
   }
 
   /* ---------- Shop page ---------- */
@@ -344,13 +388,13 @@
     const y = scrollY;
     if (nav && !document.body.classList.contains('menu-open')) {
       nav.classList.toggle('hide', y > lastY && y > 200);
-      const solid = y > 40 || document.body.dataset.page === 'join';
+      const solid = (y > 40 && !document.body.classList.contains('day-page')) || document.body.dataset.page === 'join';
       nav.classList.toggle('nav--solid', solid);
       // light text when the nav sits over dark imagery or dark sections
       let dark = false;
       if (!solid) {
         const under = document.elementsFromPoint(innerWidth / 2, 34).find((el) => el !== document.body && el !== document.documentElement && !el.closest('#nav, .cursor, .loader'));
-        dark = !!under?.closest('[data-dark], .on-dark, .hero, .footer');
+        dark = !!under?.closest('[data-dark], .on-dark, .hero, .footer, .scene, .ch-dusk, .ch-night');
       }
       nav.classList.toggle('nav--light', dark);
     }
