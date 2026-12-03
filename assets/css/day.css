@@ -26,9 +26,9 @@
 .scene--hero { height: 135vh; }
 .scene--night { height: 230vh; }
 .scene__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.scene__fix { position: absolute; inset: 0; will-change: transform; }
+.scene__fix { position: absolute; inset: 0; }
 .scene__media, .scene__media img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.scene__media img { object-fit: cover; transform-origin: 60% 50%; will-change: transform; }
+.scene__media img { object-fit: cover; transform-origin: 60% 50%; }
 #dawn .scene__media img { object-position: 72% 40%; }
 #day .scene__media img { object-position: 28% 55%; }
 #dusk .scene__media img { object-position: 62% 50%; }
@@ -63,7 +63,7 @@
 .scene__copy--hero > :nth-child(4) { animation-delay: 0.45s; }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 
-.scene__copy--quiet { left: 50%; bottom: auto; top: 50%; translate: -50% -50%; text-align: center; max-width: min(680px, 86vw); }
+.scene__copy--quiet { left: 50%; bottom: auto; top: 50%; transform: translate(-50%, -50%); text-align: center; max-width: min(680px, 86vw); }
 .scene__copy--quiet .scene__time { justify-content: center; }
 .scene__whisper { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.2; }
 
@@ -73,7 +73,7 @@ body.is-quiet .nav, body.is-quiet .clock { opacity: 0.12; }
 
 /* ---------- The day clock ---------- */
 .clock {
-  position: fixed; z-index: 450; right: calc(var(--pad) - 8px); top: 50%; translate: 0 -50%;
+  position: fixed; z-index: 450; right: calc(var(--pad) - 8px); top: 50%; transform: translateY(-50%);
   display: grid; gap: 4px; padding: 12px 10px;
   background: rgba(235, 230, 223, 0.55);
   -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);

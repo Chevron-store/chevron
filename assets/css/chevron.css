@@ -187,17 +187,19 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); }
 .menu .eyebrow { margin-top: 40px; opacity: 0.5; }
 
 /* ---------- Reveal animations ---------- */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out); }
+.reveal { transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out); }
+.js-anim .reveal:not(.in) { opacity: 0; transform: translateY(40px); }
 .reveal.in { opacity: 1; transform: none; }
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.line-mask > span { display: block; transform: translateY(105%); transition: transform 1.3s var(--ease); }
-.in .line-mask > span, .line-mask.in > span { transform: none; }
+.line-mask > span { display: block; transition: transform 1.3s var(--ease); }
+.js-anim .line-mask:not(.in) > span { transform: translateY(105%); }
+.in .line-mask > span, .line-mask.in > span, .js-anim .in .line-mask > span { transform: none; }
 .d1 { transition-delay: 0.08s !important; } .d2 { transition-delay: 0.16s !important; }
 .d3 { transition-delay: 0.24s !important; } .d4 { transition-delay: 0.32s !important; }
 /* clip lives on the child: a fully clipped target never reports as intersecting */
 .img-reveal { overflow: hidden; }
-.img-reveal > img { clip-path: inset(100% 0 0 0); scale: 1.25; transition: clip-path 1.4s var(--ease), scale 2s var(--ease-out); }
-.img-reveal.in > img { clip-path: inset(0 0 0 0); scale: 1; }
+.img-reveal > img { transition: clip-path 1.4s var(--ease), transform 2s var(--ease-out); }
+.js-anim .img-reveal:not(.in) > img { clip-path: inset(100% 0 0 0); transform: scale(1.25); }
 
 /* ---------- Cursor ---------- */
 .cursor {

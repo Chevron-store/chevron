@@ -303,6 +303,21 @@
   });
 
   /* ---------- Reveal on scroll ---------- */
+  /* Reveals only hide things once this script is running, and a fail-safe shows
+     everything after a few seconds even if the observer never fires. */
+  document.documentElement.classList.add('js-anim');
+  setTimeout(() => {
+    $$('.reveal, .img-reveal, [data-reveal], .line-mask').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 2500);
+  addEventListener('scroll', () => {
+    $$('.reveal:not(.in), .img-reveal:not(.in), .line-mask:not(.in)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.95 && r.bottom > 0) el.classList.add('in');
+    });
+  }, { passive: true });
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
