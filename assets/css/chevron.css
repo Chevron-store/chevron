@@ -887,3 +887,17 @@ body.checkout-page { display: block; min-height: 0; background: var(--bone); fon
   .rack__items { justify-content: center; width: auto; margin-left: 0; }
   .rack-hint { margin-top: 40px; }
 }
+
+/* ---- The Rack: real photograph, canvas-driven ---- */
+.rack { padding-top: 0; max-width: 1500px; margin: 0 auto; touch-action: pan-y; }
+.rack__canvas { display: none; width: 100%; mix-blend-mode: multiply; }
+.rack__fallback { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.rack.is-live .rack__canvas { display: block; }
+.rack.is-live .rack__fallback { display: none; }
+.rack-hint { margin-top: 28px; }
+@media (max-width: 860px) { .rack { margin: 0 calc(var(--pad) * -1); } }
+.rack { max-width: none; margin-right: calc(var(--pad) * -1); }
+.rack__canvas, .rack__fallback {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
