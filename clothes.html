@@ -13,30 +13,25 @@
     <div data-nav></div>
 
     <main>
-      <section class="shop-hero">
-        <h1 class="display">
-          <span class="line-mask"><span>Clot<em>hes</em></span></span>
-        </h1>
-        <div class="shop-hero__aside reveal d2">
-          <span class="eyebrow">( Prêt-à-porter )</span>
-          <p><em class="serif italic" style="font-size:22px;color:var(--ink)">Find your right fit.</em><br />Tailoring cut close, silk that moves and knits made to keep: the Automne wardrobe.</p>
-        </div>
+      <section class="shop-head">
+        <nav class="crumbs eyebrow reveal" aria-label="Breadcrumb"><a class="link-u" href="index.html">Maison Chevron</a><span>/</span><span>Clothes</span></nav>
+        <h1 class="shop-head__title"><span class="line-mask"><span class="d1">Clothes</span></span></h1>
+        <p class="shop-head__desc reveal d2"><em>Prêt-à-porter</em> — Tailoring cut close, silk that moves and knits made to keep.</p>
       </section>
 
-      <div class="shop-banner">
-        <img data-parallax="0.12" src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=2200&q=80" alt="Clothes campaign image" fetchpriority="high" />
-      </div>
-
       <div class="toolbar">
-        <div class="chips" data-chips></div>
-        <label>
-          <span class="eyebrow" style="margin-right:12px">Sort</span>
-          <select class="select" data-sort aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </label>
+        <div class="tabs" data-chips role="tablist" aria-label="Filter"></div>
+        <div class="toolbar__right">
+          <span class="toolbar__count eyebrow" data-count-label></span>
+          <label class="sort">
+            <span class="eyebrow">Sort</span>
+            <select class="select" data-sort aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="low">Price, low to high</option>
+              <option value="high">Price, high to low</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       <section class="grid" data-shop="clothes"></section>

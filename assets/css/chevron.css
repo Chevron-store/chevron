@@ -828,3 +828,63 @@ body.checkout-page { display: block; min-height: 0; background: var(--bone); fon
 @media (max-width: 860px) {
   .hero__scroll { display: none; }
 }
+
+/* =========================================================
+   Shop pages: compact, centred maison header + slim toolbar
+   ========================================================= */
+.shop-head {
+  padding: clamp(130px, 13vw, 170px) var(--pad) clamp(36px, 4vw, 56px);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.crumbs { display: inline-flex; gap: 12px; color: var(--muted); }
+.crumbs a { color: var(--ink); }
+.shop-head__title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -0.01em;
+}
+.shop-head__desc { max-width: 540px; color: var(--muted); font-size: 15px; }
+.shop-head__desc em { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+
+.toolbar {
+  position: sticky; top: 0; z-index: 50;
+  margin: 0 var(--pad); padding: 0;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: var(--bone);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+  transition: top 0.6s var(--ease);
+}
+/* sit under the solid nav when it is showing */
+body:has(.nav.nav--solid:not(.hide)) .toolbar { top: 55px; }
+.tabs { display: flex; gap: 30px; overflow-x: auto; scrollbar-width: none; height: 100%; align-items: stretch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .chip {
+  border: 0; border-radius: 0; padding: 0; background: none !important; color: var(--muted) !important;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;
+  position: relative; display: flex; align-items: center;
+}
+.tabs .chip::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--ink); transform: scaleX(0); transition: transform 0.5s var(--ease);
+}
+.tabs .chip:hover { color: var(--ink) !important; }
+.tabs .chip.active { color: var(--ink) !important; }
+.tabs .chip.active::after { transform: scaleX(1); }
+.toolbar__right { display: flex; align-items: center; gap: 28px; flex: none; }
+.toolbar__count { color: var(--muted); }
+.sort { display: inline-flex; align-items: center; gap: 10px; }
+.sort .select {
+  border: 0; padding: 6px 22px 6px 0; font-size: 13px;
+  background-position: right 2px center; background-color: transparent;
+}
+.grid { padding-top: clamp(28px, 3vw, 44px); }
+
+@media (max-width: 860px) {
+  .toolbar { position: static; height: auto; flex-direction: column; align-items: stretch; gap: 0; }
+  .tabs { height: 52px; border-bottom: 1px solid var(--line); gap: 24px; }
+  .toolbar__right { justify-content: space-between; height: 48px; }
+}
+.grid.grid--plain .card:nth-child(n) { grid-column: auto; grid-row: auto; display: block; }
+.grid.grid--plain .card:nth-child(n) .card__media { aspect-ratio: 3 / 4; flex: none; min-height: 0; }

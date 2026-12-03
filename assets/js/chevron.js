@@ -142,20 +142,23 @@
     const chips = $('[data-chips]');
     const sortSel = $('[data-sort]');
     let active = 'All';
-    chips.innerHTML = subs.map((s) => `<button class="chip ${s === 'All' ? 'active' : ''}" data-sub="${s}">${s}<sup>${s === 'All' ? items.length : items.filter((p) => p.sub === s).length}</sup></button>`).join('');
+    chips.innerHTML = subs.map((s) => `<button class="chip ${s === 'All' ? 'active' : ''}" role="tab" aria-selected="${s === 'All'}" data-sub="${s}">${s}</button>`).join('');
+    const countLabel = $('[data-count-label]');
     const render = () => {
       let list = items.filter((p) => active === 'All' || p.sub === active);
       const s = sortSel.value;
       if (s === 'low') list = [...list].sort((a, b) => a.price - b.price);
       if (s === 'high') list = [...list].sort((a, b) => b.price - a.price);
       shop.innerHTML = list.map(card).join('');
+      shop.classList.toggle('grid--plain', list.length < 5);
+      if (countLabel) countLabel.textContent = `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
       bindCursorTargets();
     };
     chips.addEventListener('click', (e) => {
       const c = e.target.closest('.chip');
       if (!c) return;
       active = c.dataset.sub;
-      $$('.chip', chips).forEach((x) => x.classList.toggle('active', x === c));
+      $$('.chip', chips).forEach((x) => { x.classList.toggle('active', x === c); x.setAttribute('aria-selected', x === c); });
       render();
     });
     sortSel.addEventListener('change', render);
