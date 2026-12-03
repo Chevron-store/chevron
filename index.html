@@ -23,33 +23,43 @@
     <div data-nav></div>
 
     <main>
-      <!-- Hero -->
-      <section class="hero hero--maison">
+      <!-- Hero: quiet, full-bleed, editorial -->
+      <section class="hero hero--quiet" data-dark>
         <div class="hero__media">
-          <img data-parallax="0.18" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=2200&q=80" alt="Model in a blush ruffled gown" fetchpriority="high" />
+          <img data-parallax="0.12" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=2200&q=80" alt="Model in a blush ruffled gown" fetchpriority="high" />
         </div>
-        <div class="hero__center">
-          <span class="eyebrow rule line-mask"><span>Collection Automne</span></span>
-          <h2>
+        <div class="hero__copy">
+          <span class="eyebrow line-mask"><span>Collection Automne</span></span>
+          <h1 class="hero__headline">
             <span class="line-mask"><span class="d1">Where your style</span></span>
             <span class="line-mask"><span class="d2"><em>comes alive</em></span></span>
-          </h2>
-          <a class="btn btn--line magnetic reveal d3" href="clothes.html" style="color: var(--bone)">Discover the collection <span class="arrow">→</span></a>
+          </h1>
+          <a class="link-u hero__link reveal d3" href="clothes.html">Discover the collection</a>
         </div>
-        <div>
-          <div class="hero__title display" data-split>Chevron</div>
-          <div class="hero__foot">
-            <span class="eyebrow">Couture · Footwear · Parfum · Maison</span>
-            <span class="scroll-cue eyebrow">Scroll <i></i></span>
-          </div>
-        </div>
+        <span class="hero__scroll eyebrow"><i></i>Scroll</span>
       </section>
 
-      <!-- Marquee -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <div class="marquee__item">Lifestyle <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Clothes</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> Footwear <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Parfum</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg></div>
-          <div class="marquee__item">Lifestyle <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Clothes</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> Footwear <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg> <em>Parfum</em> <svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l10 10L22 4l10 10L44 4"/></svg></div>
+      <!-- The Rack: garments swing as the cursor brushes past -->
+      <section class="rack-section" aria-label="The rack">
+        <div class="rack-head">
+          <span class="eyebrow reveal">( The Rack )</span>
+          <h2 class="reveal d1">Run your hand <em>through the rail</em></h2>
+          <a class="link-u eyebrow reveal d2" href="clothes.html">Shop clothes</a>
+        </div>
+        <div class="rack" data-rack>
+          <div class="rack__rail"><span class="rack__cap"></span><span class="rack__cap"></span></div>
+          <div class="rack__items"></div>
+        </div>
+        <p class="rack-hint eyebrow">Brush across the rail · tap a piece to shop</p>
+      </section>
+
+      <!-- Ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
+          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
+          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
+          <span>Lifestyle</span><i></i><span>Clothes</span><i></i><span>Footwear</span><i></i><span>Parfum</span><i></i><span>Maison</span><i></i>
         </div>
       </div>
 
@@ -117,7 +127,6 @@
 
       <!-- Les Parfums -->
       <section class="parfum">
-        <div class="parfum__bg-word" aria-hidden="true">Or Liquide</div>
         <div class="parfum__intro">
           <span class="eyebrow reveal">( Les Parfums )</span>
           <h2><span class="line-mask"><span>Or</span></span><span class="line-mask"><span class="d1"><em>Liquide</em></span></span></h2>
@@ -177,5 +186,6 @@
 
     <script src="assets/js/products.js"></script>
     <script src="assets/js/chevron.js"></script>
+    <script src="assets/js/rack.js"></script>
   </body>
 </html>
