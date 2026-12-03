@@ -5,7 +5,8 @@
 }
 
 body {
-  background-image: url("https://i.pinimg.com/originals/68/2f/37/682f37d5eb065900cf8fe093c16aad89.jpg");
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.7)),
+    url("https://i.pinimg.com/originals/68/2f/37/682f37d5eb065900cf8fe093c16aad89.jpg") center / cover no-repeat !important;
   font-family: 'Muli', sans-serif;
   display: flex;
   flex-direction: column;
@@ -19,9 +20,13 @@ body {
 
 
 .container {
-  background-color: rgb(7, 7, 7);
-  padding: 20px 40px;
-  border-radius: 5px;
+  background-color: rgba(12, 12, 12, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 40px 48px;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
 .container h1 {
@@ -38,7 +43,9 @@ body {
   cursor: pointer;
   display: inline-block;
   width: 100%;
-  background: lightblue;
+  background: #d4af37;
+  font-weight: 700;
+  transition: background 0.25s, transform 0.1s;
   padding: 15px;
   font-family: inherit;
   font-size: 16px;
@@ -80,7 +87,7 @@ body {
 .form-control input:focus,
 .form-control input:valid {
   outline: 0;
-  border-bottom-color: lightblue;
+  border-bottom-color: #d4af37;
 }
 
 .form-control label {
@@ -99,6 +106,9 @@ body {
 
 .form-control input:focus + label span,
 .form-control input:valid + label span {
-  color: lightblue;
+  color: #d4af37;
   transform: translateY(-30px);
 }
+.btn:hover { background: #e9cf75; }
+.btn a { color: #000 !important; display: block; }
+.text a { color: #d4af37 !important; font-weight: 700; }

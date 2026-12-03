@@ -3,14 +3,19 @@ const slideRight = document.querySelector('.right-slide')
 const slideLeft = document.querySelector('.left-slide')
 const upButton = document.querySelector('.up-button')
 const downButton = document.querySelector('.down-button')
-const slidesLength = slideRight.querySelectorAll('div').length
+const slidesLength = slideRight ? slideRight.querySelectorAll(':scope > div').length : 0
 
 let activeSlideIndex = 0
 
-slideLeft.style.top = `-${(slidesLength - 1) * 100}vh`
-
-upButton.addEventListener('click', () => changeSlide('up'))
-downButton.addEventListener('click', () => changeSlide('down'))
+if (slideLeft && slideRight) {
+  slideLeft.style.top = `-${(slidesLength - 1) * 100}vh`
+  upButton.addEventListener('click', () => changeSlide('up'))
+  downButton.addEventListener('click', () => changeSlide('down'))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') changeSlide('up')
+    if (e.key === 'ArrowDown') changeSlide('down')
+  })
+}
 
 const changeSlide = (direction) => {
     const sliderHeight = sliderContainer.clientHeight
@@ -31,7 +36,7 @@ const changeSlide = (direction) => {
 }
 
 const nav = document.querySelector('.nav')
-window.addEventListener('scroll', fixNav)
+if (nav) window.addEventListener('scroll', fixNav)
 
 function fixNav() {
     if(window.scrollY > nav.offsetHeight + 150) {
@@ -60,7 +65,7 @@ const mobileMenu = () => {
   menuLinks.classList.toggle('active');
 };
 
-menu.addEventListener('click', mobileMenu);
+if (menu) menu.addEventListener('click', mobileMenu);
 
 // Show active menu when scrolling
 const highlightMenu = () => {
@@ -68,6 +73,7 @@ const highlightMenu = () => {
   const homeMenu = document.querySelector('#home-page');
   const aboutMenu = document.querySelector('#about-page');
   const servicesMenu = document.querySelector('#services-page');
+  if (!homeMenu || !aboutMenu || !servicesMenu) return;
   let scrollPos = window.scrollY;
   // console.log(scrollPos);
 
@@ -104,5 +110,5 @@ const hideMobileMenu = () => {
   }
 };
 
-menuLinks.addEventListener('click', hideMobileMenu);
-navLogo.addEventListener('click', hideMobileMenu);
+if (menuLinks) menuLinks.addEventListener('click', hideMobileMenu);
+if (navLogo) navLogo.addEventListener('click', hideMobileMenu);
